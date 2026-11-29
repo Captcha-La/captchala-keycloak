@@ -23,8 +23,8 @@ public final class CaptchalaConfigProperties {
         list.add(secret);
 
         ProviderConfigProperty product = prop(CaptchalaConfig.PRODUCT, "Render mode",
-                "Widget render mode.", LIST_TYPE, CaptchalaConfig.DEFAULT_PRODUCT);
-        product.setOptions(List.of("float", "popup"));
+                "Widget render mode: float (floating panel), popup (modal), embed (inline) or bind (runs on the submit button).", LIST_TYPE, CaptchalaConfig.DEFAULT_PRODUCT);
+        product.setOptions(List.of("float", "popup", "embed", "bind"));
         list.add(product);
 
         list.add(prop(CaptchalaConfig.ACTION, "Action name",

@@ -1,4 +1,5 @@
 <#import "template.ftl" as layout>
+<#import "captchala.ftl" as captchala>
 <#import "passkeys.ftl" as passkeys>
 <@layout.registrationLayout displayMessage=!messagesPerField.existsError('username','password') displayInfo=realm.password && realm.registrationAllowed && !registrationDisabled??; section>
     <#if section = "header">
@@ -72,26 +73,11 @@
 
                       </div>
 
+                      <@captchala.widget column=false/>
                       <div id="kc-form-buttons" class="${properties.kcFormGroupClass!}">
                           <input type="hidden" id="id-hidden-input" name="credentialId" <#if auth.selectedCredential?has_content>value="${auth.selectedCredential}"</#if>/>
                           <input tabindex="7" class="${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonBlockClass!} ${properties.kcButtonLargeClass!}" name="login" id="kc-login" type="submit" value="${msg("doLogIn")}"/>
                       </div>
-                      <#if captchalaEnabled?? && captchalaEnabled>
-  <input type="hidden" id="captchala_token" name="captchala_token"/>
-  <link rel="stylesheet" href="${captchalaCssUrl?html}"/>
-  <script>
-    window.captchalaKcConfig = {
-      appKey: "${captchalaAppKey?js_string}",
-      serverToken: "${captchalaServerToken?js_string}",
-      product: "${captchalaProduct?js_string}",
-      action: "${captchalaAction?js_string}",
-      apiServer: "${captchalaApiServer?js_string}",
-      lang: "${captchalaLang?js_string}"
-    };
-  </script>
-  <script src="${captchalaScriptUrl?html}" defer></script>
-  <script src="${url.resourcesPath}/js/captchala-keycloak.js" defer></script>
-</#if>
                 </form>
             </#if>
             </div>

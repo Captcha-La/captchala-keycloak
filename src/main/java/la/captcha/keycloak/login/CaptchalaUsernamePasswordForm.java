@@ -88,6 +88,14 @@ public class CaptchalaUsernamePasswordForm extends UsernamePasswordForm {
             rd.serverToken = ir.ok ? ir.serverToken : "";
         }
         RENDER.set(rd);
+        // UsernamePasswordForm renders the first page via
+        // context.form().createLoginUsernamePassword(), which bypasses
+        // createLoginForm(). Put the widget attributes on the session's
+        // LoginFormsProvider directly so every render path carries them.
+        if (cfg.isConfigured()) {
+            LoginFormsProvider form = context.form();
+            CaptchaFormDecorator.attributes(cfg, rd.serverToken).forEach(form::setAttribute);
+        }
     }
 
     private static boolean accept(ValidateResult r, CaptchalaConfig cfg) {

@@ -21,9 +21,10 @@ class CaptchaFormDecoratorTest {
         assertEquals("sct_99", a.get("captchalaServerToken"));
         assertEquals("float", a.get("captchalaProduct"));
         assertEquals("login", a.get("captchalaAction"));
-        assertEquals("https://apiv1.captcha.la", a.get("captchalaApiServer"));
-        assertEquals("https://api.captcha.la/sdk/jslib/captchala.js", a.get("captchalaScriptUrl"));
-        assertEquals("https://api.captcha.la/sdk/jslib/captchala.css", a.get("captchalaCssUrl"));
+        assertEquals("https://cdn.captcha-cdn.net/captchala-loader.js", a.get("captchalaScriptUrl"));
+        // The browser only needs the loader; the server API base is never exposed.
+        assertFalse(a.containsKey("captchalaApiServer"));
+        assertFalse(a.containsKey("captchalaCssUrl"));
         assertEquals("", a.get("captchalaLang"));
         assertFalse(a.values().contains("sec_should_not_leak"));
     }

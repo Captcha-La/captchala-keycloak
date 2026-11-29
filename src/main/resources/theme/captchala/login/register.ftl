@@ -1,4 +1,5 @@
 <#import "template.ftl" as layout>
+<#import "captchala.ftl" as captchala>
 <#import "user-profile-commons.ftl" as userProfileCommons>
 <#import "register-commons.ftl" as registerCommons>
 <@layout.registrationLayout displayMessage=messagesPerField.exists('global') displayRequiredFields=true; section>
@@ -81,6 +82,8 @@
                 </div>
             </#if>
 
+            <@captchala.widget/>
+
             <div class="${properties.kcFormGroupClass!}">
                 <div id="kc-form-options" class="${properties.kcFormOptionsClass!}">
                     <div class="${properties.kcFormOptionsWrapperClass!}">
@@ -106,22 +109,6 @@
                     </div>
                 </#if>
             </div>
-            <#if captchalaEnabled?? && captchalaEnabled>
-  <input type="hidden" id="captchala_token" name="captchala_token"/>
-  <link rel="stylesheet" href="${captchalaCssUrl?html}"/>
-  <script>
-    window.captchalaKcConfig = {
-      appKey: "${captchalaAppKey?js_string}",
-      serverToken: "${captchalaServerToken?js_string}",
-      product: "${captchalaProduct?js_string}",
-      action: "${captchalaAction?js_string}",
-      apiServer: "${captchalaApiServer?js_string}",
-      lang: "${captchalaLang?js_string}"
-    };
-  </script>
-  <script src="${captchalaScriptUrl?html}" defer></script>
-  <script src="${url.resourcesPath}/js/captchala-keycloak.js" defer></script>
-</#if>
         </form>
         <script type="module" src="${url.resourcesPath}/js/passwordVisibility.js"></script>
     </#if>

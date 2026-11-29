@@ -15,8 +15,8 @@ public final class CaptchalaConfig {
 
     // Fixed CaptchaLa infrastructure — not admin-configurable.
     public static final String API_BASE = "https://apiv1.captcha.la";
-    public static final String SCRIPT_URL = "https://api.captcha.la/sdk/jslib/captchala.js";
-    public static final String CSS_URL = "https://api.captcha.la/sdk/jslib/captchala.css";
+    // Same web SDK loader every CaptchaLa plugin uses (exposes window.loadCaptchala).
+    public static final String SCRIPT_URL = "https://cdn.captcha-cdn.net/captchala-loader.js";
     public static final String DEFAULT_PRODUCT = "float";
 
     private final Map<String, String> cfg;
@@ -37,7 +37,6 @@ public final class CaptchalaConfig {
     // Fixed infrastructure — always the CaptchaLa endpoints, never read from config.
     public String apiBase() { return API_BASE; }
     public String scriptUrl() { return SCRIPT_URL; }
-    public String cssUrl() { return CSS_URL; }
     public String product() { return get(PRODUCT, DEFAULT_PRODUCT); }
     public String action() { return get(ACTION, defaultAction); }
     public String language() { return get(LANGUAGE, ""); }

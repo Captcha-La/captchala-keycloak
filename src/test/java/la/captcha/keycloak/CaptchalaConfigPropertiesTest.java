@@ -21,7 +21,7 @@ class CaptchalaConfigPropertiesTest {
         assertTrue(byName.containsKey(CaptchalaConfig.APP_KEY));
         assertEquals(ProviderConfigProperty.PASSWORD, byName.get(CaptchalaConfig.APP_SECRET).getType());
         assertEquals(ProviderConfigProperty.LIST_TYPE, byName.get(CaptchalaConfig.PRODUCT).getType());
-        assertTrue(byName.get(CaptchalaConfig.PRODUCT).getOptions().containsAll(List.of("float", "popup")));
+        assertTrue(byName.get(CaptchalaConfig.PRODUCT).getOptions().containsAll(List.of("float", "popup", "embed", "bind")));
         assertEquals("login", (String) byName.get(CaptchalaConfig.ACTION).getDefaultValue());
         assertEquals("true", (String) byName.get(CaptchalaConfig.FAIL_CLOSED).getDefaultValue());
     }

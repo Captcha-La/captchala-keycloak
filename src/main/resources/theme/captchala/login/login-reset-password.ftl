@@ -1,4 +1,5 @@
 <#import "template.ftl" as layout>
+<#import "captchala.ftl" as captchala>
 <@layout.registrationLayout displayInfo=true displayMessage=!messagesPerField.existsError('username'); section>
     <#if section = "header">
         ${msg("emailForgotTitle")}
@@ -17,6 +18,8 @@
                     </#if>
                 </div>
             </div>
+            <@captchala.widget/>
+
             <div class="${properties.kcFormGroupClass!} ${properties.kcFormSettingClass!}">
                 <div id="kc-form-options" class="${properties.kcFormOptionsClass!}">
                     <div class="${properties.kcFormOptionsWrapperClass!}">
@@ -28,22 +31,6 @@
                     <input class="${properties.kcButtonClass!} ${properties.kcButtonPrimaryClass!} ${properties.kcButtonBlockClass!} ${properties.kcButtonLargeClass!}" type="submit" value="${msg("doSubmit")}"/>
                 </div>
             </div>
-            <#if captchalaEnabled?? && captchalaEnabled>
-  <input type="hidden" id="captchala_token" name="captchala_token"/>
-  <link rel="stylesheet" href="${captchalaCssUrl?html}"/>
-  <script>
-    window.captchalaKcConfig = {
-      appKey: "${captchalaAppKey?js_string}",
-      serverToken: "${captchalaServerToken?js_string}",
-      product: "${captchalaProduct?js_string}",
-      action: "${captchalaAction?js_string}",
-      apiServer: "${captchalaApiServer?js_string}",
-      lang: "${captchalaLang?js_string}"
-    };
-  </script>
-  <script src="${captchalaScriptUrl?html}" defer></script>
-  <script src="${url.resourcesPath}/js/captchala-keycloak.js" defer></script>
-</#if>
         </form>
     <#elseif section = "info" >
         <#if realm.duplicateEmailsAllowed>

@@ -15,9 +15,7 @@ public final class CaptchaFormDecorator {
         m.put("captchalaServerToken", serverToken == null ? "" : serverToken);
         m.put("captchalaProduct", cfg.product());
         m.put("captchalaAction", cfg.action());
-        m.put("captchalaApiServer", cfg.apiBase());
         m.put("captchalaScriptUrl", cfg.scriptUrl());
-        m.put("captchalaCssUrl", cfg.cssUrl());
         m.put("captchalaLang", cfg.language());
         return m;
     }

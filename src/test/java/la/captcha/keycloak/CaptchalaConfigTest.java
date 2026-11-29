@@ -11,8 +11,7 @@ class CaptchalaConfigTest {
     void appliesDefaultsWhenUnset() {
         CaptchalaConfig c = new CaptchalaConfig(new HashMap<>(), "login");
         assertEquals("https://apiv1.captcha.la", c.apiBase());
-        assertEquals("https://api.captcha.la/sdk/jslib/captchala.js", c.scriptUrl());
-        assertEquals("https://api.captcha.la/sdk/jslib/captchala.css", c.cssUrl());
+        assertEquals("https://cdn.captcha-cdn.net/captchala-loader.js", c.scriptUrl());
         assertEquals("float", c.product());
         assertEquals("login", c.action());
         assertTrue(c.failClosed());
@@ -39,14 +38,13 @@ class CaptchalaConfigTest {
 
     @Test
     void infraUrlsAreFixedAndNotConfigurable() {
-        // api.base / script.url / css.url are fixed CaptchaLa endpoints, never read from config.
+        // api.base / script.url are fixed CaptchaLa endpoints, never read from config.
         Map<String,String> m = new HashMap<>();
         m.put("api.base", "https://evil.example.com");
         m.put("script.url", "https://evil.example.com/x.js");
         CaptchalaConfig c = new CaptchalaConfig(m, "login");
         assertEquals("https://apiv1.captcha.la", c.apiBase());
-        assertEquals("https://api.captcha.la/sdk/jslib/captchala.js", c.scriptUrl());
-        assertEquals("https://api.captcha.la/sdk/jslib/captchala.css", c.cssUrl());
+        assertEquals("https://cdn.captcha-cdn.net/captchala-loader.js", c.scriptUrl());
     }
 
     @Test
