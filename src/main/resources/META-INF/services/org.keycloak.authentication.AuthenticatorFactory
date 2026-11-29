@@ -1,0 +1,2 @@
+la.captcha.keycloak.login.CaptchalaUsernamePasswordFormFactory
+la.captcha.keycloak.reset.CaptchalaResetCredentialFormFactory
